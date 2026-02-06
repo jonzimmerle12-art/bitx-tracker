@@ -7,7 +7,6 @@ import pytz
 # Page config for mobile
 st.set_page_config(
     page_title="BITX 1% Tracker",
-    page_icon="📈",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
@@ -365,10 +364,10 @@ def group_by_timeframe(opportunities, data):
     return hourly, fifteen_min
 
 # Main app
-st.markdown("## 📈 BITX 1% Tracker")
+st.markdown("## BITX 1% Tracker")
 
 # Auto-refresh button
-if st.button("🔄 Refresh Data"):
+if st.button("Refresh Data"):
     st.cache_data.clear()
     st.rerun()
 
@@ -377,34 +376,15 @@ with st.spinner("Loading BITX data..."):
     data, debug_info, total_raw = get_bitx_data()
 
 if data is None or len(data) == 0:
-    st.warning("⚠️ No data available. Market may be closed.")
+    st.warning("No data available. Market may be closed.")
     eastern = pytz.timezone('US/Eastern')
     st.info(f"Current time: {datetime.now(eastern).strftime('%I:%M %p ET')}")
     st.caption("Market hours: 7:00 AM - 8:00 PM ET")
-    
-    # Show cheat sheet even when market is closed
-    st.markdown("---")
-    st.markdown("### 🎯 Trading Cheat Sheet")
-    st.markdown("""
-    <div class="cheat-box">
-        <div class="metric-label">🚫 DON'T TRADE</div>
-        <p>• Thursdays (47.8% loss rate)<br>
-        • Fridays (36% loss rate)<br>
-        • Gap down >2% at open<br>
-        • BTC down >3% in 24h</p>
-    </div>
-    <div class="cheat-box">
-        <div class="metric-label">✅ BEST CONDITIONS</div>
-        <p>• Monday or Wednesday<br>
-        • Gap up or small gap at open<br>
-        • Always use 2.5% stop-loss</p>
-    </div>
-    """, unsafe_allow_html=True)
     st.stop()
 
 # Show debug info
 if debug_info:
-    st.caption(f"📊 {debug_info}")
+    st.caption(f"{debug_info}")
 
 # Calculate opportunities
 opportunities, total_candles, price_data = calculate_opportunities(data)
@@ -449,20 +429,14 @@ with col2:
     </div>
     """, unsafe_allow_html=True)
 
-st.caption(f"📍 Last updated: {last_update}")
-
-# Day of week indicator
-eastern = pytz.timezone('US/Eastern')
-today_dow = datetime.now(eastern).strftime('%A')
-if today_dow in ['Thursday', 'Friday']:
-    st.warning(f"⚠️ Today is {today_dow} - historically higher loss rate. Consider reduced position.")
+st.caption(f"Last updated: {last_update}")
 
 # Group data
 hourly, fifteen_min = group_by_timeframe(opportunities, data)
 
 # Display breakdowns
 st.markdown("---")
-st.markdown("### 📊 Hourly Breakdown")
+st.markdown("### Hourly Breakdown")
 if not hourly.empty:
     st.dataframe(
         hourly,
@@ -473,7 +447,7 @@ else:
     st.info("No opportunities found yet today")
 
 st.markdown("---")
-st.markdown("### ⏱️ 15-Minute Breakdown")
+st.markdown("### 15-Minute Breakdown")
 if not fifteen_min.empty:
     st.dataframe(
         fifteen_min,
@@ -490,7 +464,7 @@ if len(opportunities) > 0:
     avg_sell = sum(o['sell_price'] for o in opportunities) / len(opportunities)
     avg_gain = avg_sell - avg_buy
     
-    st.markdown("### 📈 Today's Summary")
+    st.markdown("### Today's Summary")
     
     col1, col2, col3 = st.columns(3)
     with col1:
@@ -515,20 +489,6 @@ if len(opportunities) > 0:
         </div>
         """, unsafe_allow_html=True)
 
-# Cheat sheet at bottom
-st.markdown("---")
-st.markdown("### 🎯 Quick Reference")
-st.markdown("""
-<div class="cheat-box">
-    <div class="metric-label">🚫 AVOID</div>
-    <p style="margin: 5px 0; color: #fafafa;">Thu (47.8% loss) • Fri (36% loss) • Gap down >2% • BTC down >3%</p>
-</div>
-<div class="cheat-box">
-    <div class="metric-label">✅ BEST</div>
-    <p style="margin: 5px 0; color: #fafafa;">Mon/Wed • Gap up at open • After 3-day BTC dip (78% win) • 2.5% stop-loss</p>
-</div>
-""", unsafe_allow_html=True)
-
 # Tip at bottom
 st.markdown("---")
-st.caption("💡 Add to home screen for app-like experience • Tap Refresh to update")
+st.caption("Add to home screen for app-like experience")
